@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradnetz &amp; Sonne – Lernquiz</title>
+<meta name="claude:search" content="Interaktives Lern-Quiz für die 7. Klasse zu Gradnetz, Karten, Atlas, Zeitzonen, Tag und Nacht sowie Einfallswinkel der Sonne und Beleuchtungszonen. Zu jedem Lernziel gibt es Lernkarten mit Grafiken, danach Fragen zum Antippen; falsche Antworten werden nochmals erklärt und später wiederholt. Blau-orange Globus-Gestaltung, für das iPad gemacht, ähnlich einer Lernkartei.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, klar, ermutigend – Lehrmittel für 13-Jährige
+   IDEA: Lernkartei aus dem Schulatlas – vorne Erklärkarte, hinten Prüffrage
+   PICTURE: Globus mit Gradnetz, eine Erklärgrafik pro Lernziel
+   COLOUR and TYPE: Meeresblau, Papierweiss, Sonnenorange; Fredoka + Nunito
+   LAYOUT: eine ruhige Spalte bis 880px, grosse Tipp-Flächen fürs iPad */
+:root{color-scheme:light;--bg:#eef4fa;--card:#fff;--ink:#10233a;--mute:#53657a;--sea:#1b5e9e;--sea2:#d9e8f6;--sun:#f59e0b;--ok:#178a4a;--okbg:#e2f5e9;--bad:#c93838;--badbg:#fbe4e4;--line:#d3deea;--land:#d7ebc7;--landS:#8fbf78;--again:#fff1d6;--againT:#8a5300}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1828;--card:#132840;--ink:#e6eef7;--mute:#9fb2c7;--sea:#5aa5ea;--sea2:#1b3a5c;--ok:#4ccf85;--okbg:#173c2a;--bad:#ff7b7b;--badbg:#462024;--line:#264463;--land:#2c4a34;--landS:#4f7a58;--again:#4a3510;--againT:#ffd58a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1828;--card:#132840;--ink:#e6eef7;--mute:#9fb2c7;--sea:#5aa5ea;--sea2:#1b3a5c;--ok:#4ccf85;--okbg:#173c2a;--bad:#ff7b7b;--badbg:#462024;--line:#264463;--land:#2c4a34;--landS:#4f7a58;--again:#4a3510;--againT:#ffd58a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .45em}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px) 64px}
+.btn{min-height:52px;padding:12px 22px;border-radius:14px;border:0;background:var(--sea);color:#fff;font-weight:800;font-size:17px}
+.btn.ghost{background:transparent;color:var(--sea);border:2px solid var(--sea)}
+.btn[disabled]{opacity:.35;cursor:default}
+svg text{font-family:Nunito,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:center;background:var(--card);border-radius:24px;padding:clamp(18px,3vw,30px);box-shadow:0 2px 0 var(--line)}
+.hero svg{width:100%;height:auto;display:block}
+.hero h1{font-size:clamp(30px,5vw,44px)}
+.hero p{margin:.3em 0 .9em}
+.small{font-size:15px;color:var(--mute);margin:.4em 0 0}
+@media(max-width:640px){.hero{grid-template-columns:1fr}}
+.meter{height:12px;background:var(--sea2);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .45s ease}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:12px;margin:22px 0}
+.mod{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;min-height:86px}
+.mod .num{width:46px;height:46px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:21px}
+.mod.done .num{background:var(--ok)}
+.mod b{font-size:17px}
+.mod small{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:2px}
+.stars{color:var(--sun);font-size:20px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;font-size:15px;padding:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.back{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px;font-weight:700;white-space:nowrap}
+.top span{font-family:Fredoka,sans-serif;font-size:18px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 2px 0 var(--line)}
+.card h2{font-size:clamp(24px,3.6vw,32px)}
+.kick{color:var(--sea);font-weight:800;font-size:14px;margin:0 0 6px}
+.fig2{margin:6px 0 14px}
+.fig2 svg{width:100%;height:auto;max-height:340px;display:block}
+.cap{font-size:14px;color:var(--mute);text-align:center;margin:4px 0 0}
+.txt ul,.txt ol{padding-left:1.25em}.txt li{margin:.35em 0}
+.tip{background:var(--sea2);border-radius:12px;padding:10px 14px}
+.merke{background:var(--again);color:var(--againT);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.nav .sp{flex:1}
+table.cmp{width:100%;border-collapse:collapse;font-size:16px}
+.cmp th,.cmp td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+.cmp th{color:var(--sea)}
+.tz{background:var(--sea2);border-radius:16px;padding:14px 16px}
+.tz label{font-weight:700}
+.tz input{width:100%;height:44px;accent-color:var(--sun)}
+.tzr{display:grid;grid-template-columns:minmax(0,1fr) 52px 58px 92px;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tzr:last-child{border:0}
+.tzr .d{color:var(--mute);font-size:14px;text-align:right}
+.tzr b{text-align:right;font-variant-numeric:tabular-nums}
+.tzr small{color:var(--mute);font-size:13px}
+.tzr.me{color:var(--sea);font-weight:800}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.prog .meter{flex:1}
+.prog span{font-weight:700;white-space:nowrap;font-size:15px}
+.again{display:inline-block;background:var(--again);color:var(--againT);border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px;margin:0 0 10px}
+.qq{font-size:clamp(21px,3vw,26px)!important}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{text-align:left;min-height:56px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:18px;font-weight:600}
+.opt.right,.mi.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong,.mi.wrong{border-color:var(--bad);background:var(--badbg)}
+.hint{color:var(--mute);font-size:15px;margin:.4em 0}
+.match{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;margin:8px 0 14px}
+.col{display:grid;gap:8px;align-content:start}
+.mi{min-height:54px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);text-align:left;font-size:16px;font-weight:600;line-height:1.3}
+.mi.sel{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.c0{background:#ffe08a!important;color:#10233a}.c1{background:#a7d8ff!important;color:#10233a}.c2{background:#c7f0b0!important;color:#10233a}.c3{background:#ffc9d6!important;color:#10233a}.c4{background:#ddd0ff!important;color:#10233a}
+@media(max-width:560px){.match{grid-template-columns:1fr}}
+.gbox svg,.abox svg{width:100%;height:auto;display:block;cursor:crosshair}
+.abox{max-width:460px;margin:0 auto}
+.pick{font-weight:800;font-size:18px;margin:.3em 0 .8em}
+.fb{border-radius:18px;padding:16px 18px;margin-top:14px;border-left:8px solid}
+.fb.good{background:var(--okbg);border-color:var(--ok)}
+.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb h3{font-size:22px;margin-bottom:.25em}
+.fb p{margin:.35em 0 .8em}
+.big{font-size:56px;color:var(--sun);letter-spacing:4px;margin:.1em 0}
+.gl{display:grid;gap:0}
+.gl div{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:520px){.gl div{grid-template-columns:1fr;gap:2px}}
+</style>
+<div class="wrap"><main id="app"><p>Quiz wird geladen …</p></main></div>
+
+<script>
+{
+const app=document.getElementById('app');
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pad=n=>String(n).padStart(2,'0');
+const rad=d=>d*Math.PI/180;
+const fmt=p=>(p[0]===0?'0°':Math.abs(p[0])+'° '+(p[0]>0?'N':'S'))+' / '+(p[1]===0?'0°':Math.abs(p[1])+'° '+(p[1]>0?'O':'W'));
+const KEY='gradnetz-quiz-v1';
+let P={};try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){P={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+
+/* ---------- Grafiken ---------- */
+function globe(){
+  const cx=120,cy=110,r=90;
+  let s=`<svg viewBox="0 0 400 222" role="img" aria-label="Globus mit Gradnetz"><circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--sea2)" stroke="var(--sea)" stroke-width="2"/>`;
+  for(const la of [-60,-30,30,60]){const y=cy-r*Math.sin(rad(la)),rx=r*Math.cos(rad(la));s+=`<ellipse cx="${cx}" cy="${y.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${(rx*.16).toFixed(1)}" fill="none" stroke="var(--sea)" stroke-width="1.2" opacity=".65"/>`}
+  for(const lo of [30,60]){s+=`<ellipse cx="${cx}" cy="${cy}" rx="${(r*Math.sin(rad(lo))).toFixed(1)}" ry="${r}" fill="none" stroke="var(--sea)" stroke-width="1.2" opacity=".65"/>`}
+  s+=`<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*.16}" fill="none" stroke="var(--bad)" stroke-width="3.2"/>`;
+  s+=`<line x1="${cx}" y1="${cy-r}" x2="${cx}" y2="${cy+r}" stroke="var(--sun)" stroke-width="3.5"/>`;
+  const L=[[cx,cy-r,'Nordpol (90° N)',20],[198,65,'Breitenkreis (30° N)',65],[cx+r,cy,'Äquator (0°)',110],[160,150,'Meridian (30° O)',145],[cx,175,'Nullmeridian (0°)',178],[cx,cy+r,'Südpol (90° S)',204]];
+  for(const [x,y,t,ty] of L){s+=`<polyline points="${x},${y} 232,${ty} 238,${ty}" fill="none" stroke="var(--mute)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="3.5" fill="var(--ink)"/><text x="244" y="${ty+4}" font-size="13" fill="var(--ink)">${t}</text>`}
+  return s+'</svg>';
+}
+function grid(pt,id){
+  const X=lo=>220+lo,Y=la=>102-la;
+  let s=`<svg ${id?`id="${id}"`:''} viewBox="0 0 410 215" role="img" aria-label="Gradnetz"><rect x="40" y="12" width="360" height="180" rx="4" fill="var(--sea2)"/>`;
+  for(let lo=-180;lo<=180;lo+=30)s+=`<line x1="${X(lo)}" y1="12" x2="${X(lo)}" y2="192" stroke="${lo===0?'var(--sun)':'var(--sea)'}" stroke-width="${lo===0?3:1}" opacity="${lo===0?1:.5}"/>`;
+  for(let la=-90;la<=90;la+=30)s+=`<line x1="40" y1="${Y(la)}" x2="400" y2="${Y(la)}" stroke="${la===0?'var(--bad)':'var(--sea)'}" stroke-width="${la===0?3:1}" opacity="${la===0?1:.5}"/>`;
+  for(let la=-90;la<=90;la+=30)s+=`<text x="35" y="${Y(la)+4}" text-anchor="end" font-size="10.5" fill="var(--mute)">${la===0?'0°':Math.abs(la)+'°'+(la>0?'N':'S')}</text>`;
+  for(let lo=-180;lo<=180;lo+=60)s+=`<text x="${X(lo)}" y="208" text-anchor="middle" font-size="10.5" fill="var(--mute)">${lo===0?'0°':Math.abs(lo)+'°'+(lo>0?'O':'W')}</text>`;
+  if(pt)s+=`<circle cx="${X(pt[1])}" cy="${Y(pt[0])}" r="7" fill="var(--bad)" stroke="#fff" stroke-width="2.5"/>`;
+  if(id)s+=`<g id="${id}m"></g>`;
+  return s+'</svg>';
+}
+const cellRect=(c,r,col)=>`<rect x="${30+c*56}" y="${30+r*52}" width="56" height="52" fill="${col}" fill-opacity=".4" stroke="${col}" stroke-width="3"/>`;
+function atlas(hl,id){
+  let s=`<svg ${id?`id="${id}"`:''} viewBox="0 0 330 254" role="img" aria-label="Atlaskarte mit Planquadraten"><rect x="30" y="30" width="280" height="208" fill="var(--sea2)"/>`;
+  s+=`<path d="M60 70 C110 38 205 44 262 72 C302 100 296 168 252 204 C204 232 118 230 78 196 C42 166 36 104 60 70Z" fill="var(--land)" stroke="var(--landS)" stroke-width="1.5"/>`;
+  s+=`<ellipse cx="150" cy="150" rx="26" ry="15" fill="var(--sea2)" stroke="var(--sea)"/><path d="M176 150 C210 160 240 190 262 236" fill="none" stroke="var(--sea)" stroke-width="2.5"/>`;
+  s+=`<path d="M88 112 l12 -20 l12 20Z M104 112 l10 -16 l10 16Z" fill="var(--landS)"/>`;
+  for(let c=0;c<=5;c++)s+=`<line x1="${30+c*56}" y1="30" x2="${30+c*56}" y2="238" stroke="var(--ink)" stroke-opacity=".35"/>`;
+  for(let r=0;r<=4;r++)s+=`<line x1="30" y1="${30+r*52}" x2="310" y2="${30+r*52}" stroke="var(--ink)" stroke-opacity=".35"/>`;
+  'ABCDE'.split('').forEach((l,c)=>{s+=`<text x="${58+c*56}" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="var(--sea)">${l}</text><text x="${58+c*56}" y="252" text-anchor="middle" font-size="14" font-weight="800" fill="var(--sea)">${l}</text>`});
+  for(let r=0;r<4;r++)s+=`<text x="16" y="${61+r*52}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--sea)">${r+1}</text><text x="320" y="${61+r*52}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--sea)">${r+1}</text>`;
+  if(hl)s+=cellRect('ABCDE'.indexOf(hl[0]),+hl[1]-1,'var(--sun)');
+  if(id)s+=`<g id="${id}m"></g>`;
+  s+=`<circle cx="226" cy="110" r="5" fill="var(--ink)"/><text x="226" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Sonnenberg</text>`;
+  s+=`<circle cx="104" cy="182" r="5" fill="var(--ink)"/><text x="104" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Seedorf</text>`;
+  return s+'</svg>';
+}
+function maps(){
+  const blob='M30 60 C60 20 140 25 170 55 C190 85 175 125 135 140 C95 155 45 140 30 110 C20 90 22 75 30 60Z';
+  return `<svg viewBox="0 0 400 180" role="img" aria-label="Physische und thematische Karte im Vergleich"><defs><clipPath id="ct"><path d="${blob}" transform="translate(200 0)"/></clipPath></defs>
+  <rect x="10" y="10" width="180" height="140" rx="8" fill="var(--sea2)"/><path d="${blob}" fill="#8fca7a"/><path d="M60 70 C90 45 140 50 150 75 C158 100 130 122 100 120 C70 118 50 95 60 70Z" fill="#ead27a"/><path d="M85 80 C105 62 135 68 135 85 C135 102 112 110 96 104 C82 98 78 90 85 80Z" fill="#b98a55"/><path d="M104 84 l8 -12 l8 12Z" fill="#fff"/><path d="M40 120 C70 110 90 130 120 138" stroke="var(--sea)" stroke-width="3" fill="none"/>
+  <rect x="210" y="10" width="180" height="140" rx="8" fill="var(--sea2)"/><g clip-path="url(#ct)"><rect x="200" y="0" width="80" height="180" fill="#f4a261"/><rect x="280" y="0" width="60" height="180" fill="#7cc4c0"/><rect x="340" y="0" width="60" height="180" fill="#b79ce0"/></g><path d="${blob}" transform="translate(200 0)" fill="none" stroke="var(--ink)" stroke-opacity=".5"/>
+  <text x="100" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Physische Karte: Höhen</text><text x="300" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Thematische Karte: z. B. Sprachen</text></svg>`;
+}
+function contour(){
+  let s='<svg viewBox="0 0 400 196" role="img" aria-label="Höhenlinien steil und flach">';
+  [68,56,44,32,20].forEach(r=>s+=`<ellipse cx="100" cy="88" rx="${r}" ry="${r*.75}" fill="none" stroke="#a5703c" stroke-width="1.6"/>`);
+  [84,62,40,18].forEach(r=>s+=`<ellipse cx="300" cy="88" rx="${r}" ry="${r*.75}" fill="none" stroke="#a5703c" stroke-width="1.6"/>`);
+  s+=`<text x="100" y="92" text-anchor="middle" font-size="11" fill="var(--ink)">▲ 900 m</text><text x="300" y="92" text-anchor="middle" font-size="11" fill="var(--ink)">▲ 800 m</text>`;
+  s+=`<text x="100" y="176" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Linien eng → steil</text><text x="300" y="176" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Linien weit → flach</text>`;
+  return s+'</svg>';
+}
+function zonesBar(){
+  let s='<svg viewBox="0 0 400 112" role="img" aria-label="24 Zeitzonen">';
+  const w=368/24;
+  for(let i=0;i<24;i++)s+=`<rect x="${(16+i*w).toFixed(1)}" y="38" width="${w.toFixed(1)}" height="40" fill="${i%2?'var(--sea2)':'var(--sea)'}" opacity="${i%2?1:.55}"/>`;
+  s+=`<text x="200" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">24 Zeitzonen × 15° = 360°</text>`;
+  s+=`<line x1="200" y1="32" x2="200" y2="84" stroke="var(--sun)" stroke-width="3"/><circle cx="208" cy="58" r="5" fill="var(--bad)" stroke="#fff" stroke-width="2"/><text x="196" y="96" text-anchor="end" font-size="11" fill="var(--mute)">Greenwich</text><text x="212" y="96" font-size="11" fill="var(--bad)" font-weight="700">Zürich</text>`;
+  s+=`<text x="16" y="110" font-size="12" fill="var(--ink)">← Westen: früher</text><text x="384" y="110" text-anchor="end" font-size="12" fill="var(--ink)">Osten: später →</text>`;
+  return s+'</svg>';
+}
+function dayNight(){
+  let s='<svg viewBox="0 0 400 206" role="img" aria-label="Tag und Nacht auf der Erde">';
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;s+=`<line x1="${55+40*Math.cos(a)}" y1="${100+40*Math.sin(a)}" x2="${55+50*Math.cos(a)}" y2="${100+50*Math.sin(a)}" stroke="var(--sun)" stroke-width="3" stroke-linecap="round"/>`}
+  s+=`<circle cx="55" cy="100" r="32" fill="var(--sun)"/><text x="55" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#4a2c00">Sonne</text>`;
+  for(const y of [55,100,145])s+=`<line x1="112" y1="${y}" x2="196" y2="${y}" stroke="var(--sun)" stroke-width="2" stroke-dasharray="6 5"/><path d="M196 ${y-5} l8 5 l-8 5Z" fill="var(--sun)"/>`;
+  s+=`<circle cx="285" cy="100" r="75" fill="#ffe7a8"/><path d="M285 25 A75 75 0 0 1 285 175Z" fill="#0f2238"/><circle cx="285" cy="100" r="75" fill="none" stroke="var(--sea)" stroke-width="2"/>`;
+  s+=`<text x="248" y="105" text-anchor="middle" font-size="15" font-weight="800" fill="#4a2c00">Tag</text><text x="322" y="105" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Nacht</text>`;
+  s+=`<path d="M235 18 Q285 -4 335 18" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M331 11 l9 9 l-12 2Z" fill="var(--ink)"/><text x="285" y="200" text-anchor="middle" font-size="12" fill="var(--mute)">Drehung von West nach Ost · Mitte: Tag-Nacht-Grenze</text>`;
+  return s+'</svg>';
+}
+function angle(){
+  return `<svg viewBox="0 0 400 214" role="img" aria-label="Steiler und flacher Einfallswinkel">
+  <polygon points="85,24 125,24 125,170 85,170" fill="var(--sun)" opacity=".45"/><line x1="85" y1="24" x2="85" y2="170" stroke="var(--sun)" stroke-width="2"/><line x1="125" y1="24" x2="125" y2="170" stroke="var(--sun)" stroke-width="2"/>
+  <polygon points="213,120 300,170 380,170 233,85" fill="var(--sun)" opacity=".45"/><line x1="213" y1="120" x2="300" y2="170" stroke="var(--sun)" stroke-width="2"/><line x1="233" y1="85" x2="380" y2="170" stroke="var(--sun)" stroke-width="2"/>
+  <line x1="15" y1="170" x2="190" y2="170" stroke="var(--ink)" stroke-width="2"/><line x1="210" y1="170" x2="392" y2="170" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="85" y1="171" x2="125" y2="171" stroke="var(--bad)" stroke-width="7"/><line x1="300" y1="171" x2="380" y2="171" stroke="var(--bad)" stroke-width="7"/>
+  <text x="105" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">steil</text><text x="250" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">flach</text>
+  <text x="105" y="192" text-anchor="middle" font-size="12.5" fill="var(--ink)">kleine Fläche → wärmer</text><text x="320" y="192" text-anchor="middle" font-size="12.5" fill="var(--ink)">grosse Fläche → kühler</text>
+  <text x="200" y="210" text-anchor="middle" font-size="11.5" fill="var(--mute)">Gleich viel Sonnenenergie in beiden Strahlenbündeln</text></svg>`;
+}
+function zones(){
+  const Y=la=>15+(90-la)*1.1;
+  const B=[[90,66.5,'#cfe3f5','Polare Zone'],[66.5,23.5,'#c9e6b8','Gemässigte Zone'],[23.5,-23.5,'#ffd59a','Tropen'],[-23.5,-66.5,'#c9e6b8','Gemässigte Zone'],[-66.5,-90,'#cfe3f5','Polare Zone']];
+  let s='<svg viewBox="0 0 400 222" role="img" aria-label="Beleuchtungszonen der Erde">';
+  for(const [a,b,c,t] of B)s+=`<rect x="20" y="${Y(a)}" width="220" height="${(Y(b)-Y(a)).toFixed(1)}" fill="${c}"/><text x="130" y="${((Y(a)+Y(b))/2+4.5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#10233a">${t}</text>`;
+  const Ln=[[66.5,'nördl. Polarkreis 66,5° N'],[23.5,'nördl. Wendekreis 23,5° N'],[0,'Äquator 0°'],[-23.5,'südl. Wendekreis 23,5° S'],[-66.5,'südl. Polarkreis 66,5° S']];
+  for(const [la,t] of Ln)s+=`<line x1="20" y1="${Y(la)}" x2="244" y2="${Y(la)}" stroke="${la===0?'var(--bad)':'#10233a'}" stroke-width="${la===0?2.5:1}" stroke-dasharray="${la===0?'':'4 3'}"/><text x="250" y="${Y(la)+4}" font-size="11" fill="var(--ink)">${t}</text>`;
+  s+=`<circle cx="62" cy="${Y(47)}" r="4.5" fill="var(--bad)" stroke="#fff" stroke-width="1.5"/><text x="72" y="${Y(47)+4}" font-size="11" font-weight="700" fill="#10233a">Schweiz</text>`;
+  return s+'</svg>';
+}
+function zurich(){
+  const ox=50,oy=180,L=150,sx=ox+L*Math.cos(rad(66)),sy=oy-L*Math.sin(rad(66)),wx=ox+L*Math.cos(rad(19)),wy=oy-L*Math.sin(rad(19));
+  return `<svg viewBox="0 0 400 210" role="img" aria-label="Sonnenhöhe in Zürich im Sommer und Winter">
+  <rect x="10" y="180" width="380" height="24" fill="var(--land)"/><line x1="10" y1="180" x2="390" y2="180" stroke="var(--landS)" stroke-width="2"/>
+  <line x1="${ox}" y1="${oy}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="var(--sun)" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="${ox}" y1="${oy}" x2="${wx.toFixed(1)}" y2="${wy.toFixed(1)}" stroke="var(--sea)" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="16" fill="var(--sun)"/><circle cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="13" fill="#fcd277" stroke="var(--sea)" stroke-width="2"/>
+  <path d="M${ox+40} ${oy} A40 40 0 0 0 ${(ox+40*Math.cos(rad(19))).toFixed(1)} ${(oy-40*Math.sin(rad(19))).toFixed(1)}" fill="none" stroke="var(--sea)" stroke-width="2"/>
+  <path d="M${ox+62} ${oy} A62 62 0 0 0 ${(ox+62*Math.cos(rad(66))).toFixed(1)} ${(oy-62*Math.sin(rad(66))).toFixed(1)}" fill="none" stroke="var(--sun)" stroke-width="2"/>
+  <text x="${(sx+24).toFixed(1)}" y="${(sy+5).toFixed(1)}" font-size="13" font-weight="800" fill="var(--ink)">21. Juni: ca. 66°</text>
+  <text x="${(wx+20).toFixed(1)}" y="${(wy+5).toFixed(1)}" font-size="13" font-weight="800" fill="var(--ink)">21. Dezember: ca. 19°</text>
+  <circle cx="${ox}" cy="${oy}" r="5" fill="var(--bad)"/><text x="${ox}" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#10233a">Zürich</text><text x="380" y="198" text-anchor="end" font-size="11.5" fill="#10233a">Sonnenhöhe am Mittag</text></svg>`;
+}
+const cmp=`<table class="cmp"><tr><th></th><th>Sommer</th><th>Winter</th></tr><tr><td>Sonnenhöhe mittags</td><td>ca. 66°</td><td>ca. 19°</td></tr><tr><td>Tageslänge</td><td>ca. 16 h</td><td>ca. 8½ h</td></tr><tr><td>Einfallswinkel</td><td>steil</td><td>flach</td></tr><tr><td>Strahlungsmenge</td><td><b>gross</b></td><td><b>klein</b></td></tr></table>`;
+const tzBox=`<div class="tz"><label for="tzr">Zeit in Zürich: <b id="tzz">12:00</b></label><input type="range" id="tzr" min="0" max="23" value="12"><div id="tzl"></div><p class="cap">Stand Winterzeit (Dezember)</p></div>`;
+function tzInit(){
+  const r=$('#tzr'),z=$('#tzz'),l=$('#tzl');
+  const C=[['Los Angeles',-9],['New York',-6],['London',-1],['Zürich',0],['Moskau',2],['Dubai',3],['Tokio',8],['Sydney',10]];
+  const f=()=>{const h=+r.value;z.textContent=pad(h)+':00';l.innerHTML=C.map(([n,d])=>{let t=h+d,day='';if(t<0){t+=24;day='Vortag'}else if(t>23){t-=24;day='nächster Tag'}return `<div class="tzr${d===0?' me':''}"><span>${n}</span><span class="d">${d>0?'+':d<0?'−':'±'}${Math.abs(d)} h</span><b>${pad(t)}:00</b><small>${day}</small></div>`}).join('')};
+  r.oninput=f;f();
+}
+
+/* ---------- Inhalte ---------- */
+const M=[
+{id:'gradnetz',title:'Aufbau des Gradnetzes',goal:'Du kannst den Aufbau des Gradnetzes als Orientierungshilfe erklären.',
+learn:[
+ {h:'Ein Netz über die ganze Erde',v:globe(),t:'<p>Das <b>Gradnetz</b> ist ein gedachtes Netz aus Linien, das über die Erde gelegt wird. Es funktioniert wie eine Adresse: Mit zwei Angaben kann man jeden Ort der Erde genau beschreiben.</p><p>Das Netz besteht aus <b>Breitenkreisen</b> (quer, parallel zum Äquator) und <b>Meridianen</b> (von Pol zu Pol).</p>'},
+ {h:'Breitenkreise und Äquator',v:grid()+'<p class="cap">Rot: Äquator · Orange: Nullmeridian · jede Linie = 30°</p>',t:'<ul><li>Breitenkreise verlaufen <b>parallel zum Äquator</b> rund um die Erde.</li><li>Der <b>Äquator</b> ist der Breitenkreis 0°. Er ist der längste Breitenkreis und teilt die Erde in <b>Nordhalbkugel</b> und <b>Südhalbkugel</b>.</li><li>Gezählt wird vom Äquator aus bis <b>90° N</b> (Nordpol) und bis <b>90° S</b> (Südpol).</li><li>Je näher am Pol, desto kürzer der Breitenkreis. Am Pol ist er nur noch ein Punkt.</li></ul>'},
+ {h:'Meridiane und Nullmeridian',v:globe(),t:'<ul><li>Meridiane (Längenhalbkreise) verlaufen vom <b>Nordpol zum Südpol</b>. Alle sind gleich lang.</li><li>Der <b>Nullmeridian</b> (0°) verläuft durch die Sternwarte von <b>Greenwich</b> bei London.</li><li>Von dort zählt man <b>180° nach Osten (O)</b> und <b>180° nach Westen (W)</b>.</li><li>Nullmeridian und 180°-Meridian teilen die Erde in <b>West- und Osthalbkugel</b>.</li></ul><p class="tip">Merksatz: Die <b>Breite</b> sagt Nord oder Süd. Die <b>Länge</b> sagt Ost oder West.</p>'}],
+q:[
+ {t:'mc',q:'Welche Linie teilt die Erde in eine Nord- und eine Südhalbkugel?',o:['Der Äquator','Der Nullmeridian','Der Polarkreis','Der 180°-Meridian'],e:'Der Äquator ist der Breitenkreis 0°. Alles nördlich davon ist Nordhalbkugel, alles südlich Südhalbkugel.',l:1},
+ {t:'mc',q:'Durch welchen Ort verläuft der Nullmeridian?',o:['Greenwich bei London','Zürich','Paris','Rom'],e:'Man hat sich auf die Sternwarte von Greenwich bei London als Nullpunkt für die Länge geeinigt.',l:2},
+ {t:'mc',q:'Wie verlaufen die Meridiane?',o:['Vom Nordpol zum Südpol','Parallel zum Äquator','Nur rund um den Nordpol','Schräg über die Erde'],e:'Meridiane sind Halbkreise von Pol zu Pol. Die Linien parallel zum Äquator heissen Breitenkreise.',l:2},
+ {t:'mc',q:'Welche Breite hat der Nordpol?',o:['90° N','0°','180° N','45° N'],e:'Die Breite zählt vom Äquator (0°) bis zu den Polen (90°). Der Nordpol liegt also bei 90° N.',l:1},
+ {t:'mc',q:'Bis zu wie viel Grad zählt man die Länge nach Osten?',o:['180°','90°','360°','24°'],e:'Vom Nullmeridian aus zählt man 180° nach Osten und 180° nach Westen – zusammen 360°.',l:2},
+ {t:'mc',q:'Welcher Breitenkreis ist der längste?',o:['Der Äquator','Der Polarkreis','Der Breitenkreis 60° N','Alle sind gleich lang'],e:'Der Äquator umfasst die Erde an der dicksten Stelle. Zu den Polen hin werden die Breitenkreise immer kürzer.',l:1},
+ {t:'match',q:'Ordne die Begriffe richtig zu.',p:[['Äquator','Breitenkreis 0°'],['Nullmeridian','Meridian 0° durch Greenwich'],['Breitenkreis','Kreis parallel zum Äquator'],['Meridian','Halbkreis von Pol zu Pol'],['Gradnetz','Netz aus Breitenkreisen und Meridianen']],e:'Breitenkreise laufen quer (parallel zum Äquator), Meridiane von Pol zu Pol. Zusammen ergeben sie das Gradnetz.',l:0}]},
+{id:'orte',title:'Orte im Gradnetz finden',goal:'Du kannst Orte auf der Erde mithilfe des Gradnetzes lokalisieren.',
+learn:[
+ {h:'Koordinaten lesen',v:grid([47,8])+'<p class="cap">Der rote Punkt ist Zürich: ca. 47° N / 8° O</p>',t:'<p>Die Lage eines Ortes gibst du mit zwei Angaben an, den <b>Koordinaten</b>:</p><ol><li><b>Breite</b>: Wie weit nördlich (N) oder südlich (S) vom Äquator?</li><li><b>Länge</b>: Wie weit östlich (O) oder westlich (W) vom Nullmeridian?</li></ol><p>Zuerst nennt man die Breite, dann die Länge. Beispiel Zürich: <b>47° N / 8° O</b>.</p>'},
+ {h:'So gehst du vor',v:grid([30,-60])+'<p class="cap">Beispiel: 30° N / 60° W</p>',t:'<ol><li>Suche den <b>Äquator</b> (rot). Liegt der Ort darüber → N, darunter → S.</li><li>Zähle die Breitenkreise bis zum Ort (jede Linie = 30°).</li><li>Suche den <b>Nullmeridian</b> (orange). Rechts davon → O, links davon → W.</li><li>Zähle die Meridiane bis zum Ort.</li></ol><p class="tip">Achtung: Die Breite hat immer N oder S, die Länge immer O oder W. Nicht verwechseln!</p>'}],
+q:[
+ {t:'grid',q:'Tippe auf den Punkt 30° N / 60° W.',lat:30,lon:-60,e:'Vom Äquator eine Linie nach oben (30° N), vom Nullmeridian zwei Linien nach links (60° W).',l:1},
+ {t:'grid',q:'Tippe auf den Punkt 60° S / 90° O.',lat:-60,lon:90,e:'Zwei Linien unter den Äquator (60° S) und drei Linien rechts vom Nullmeridian (90° O).',l:1},
+ {t:'grid',q:'Tippe auf den Punkt 0° / 120° W.',lat:0,lon:-120,e:'0° Breite heisst: genau auf dem Äquator. 120° W: vier Linien links vom Nullmeridian.',l:1},
+ {t:'mc',q:'Welche Koordinaten hat der rote Punkt?',v:grid([60,30]),o:['60° N / 30° O','30° N / 60° O','60° S / 30° O','60° N / 30° W'],e:'Der Punkt liegt zwei Linien über dem Äquator (60° N) und eine Linie rechts vom Nullmeridian (30° O). Zuerst kommt die Breite.',l:0},
+ {t:'mc',q:'Welche Koordinaten hat der rote Punkt?',v:grid([-30,-90]),o:['30° S / 90° W','30° N / 90° W','90° S / 30° W','30° S / 90° O'],e:'Unter dem Äquator → Süd (S), links vom Nullmeridian → West (W).',l:1},
+ {t:'mc',q:'Zürich liegt ungefähr bei …',o:['47° N / 8° O','8° N / 47° O','47° S / 8° O','47° N / 8° W'],e:'Zürich liegt nördlich des Äquators (N) und östlich von Greenwich (O): ca. 47° N / 8° O.',l:0},
+ {t:'mc',q:'Ein Ort liegt bei 34° S / 151° O. Auf welchen Halbkugeln liegt er?',o:['Süd- und Osthalbkugel','Nord- und Osthalbkugel','Süd- und Westhalbkugel','Nord- und Westhalbkugel'],e:'S bedeutet Südhalbkugel, O bedeutet Osthalbkugel. (Es ist Sydney in Australien.)',l:0}]},
+{id:'karten',title:'Karten auswerten',goal:'Du kannst physische und thematische Karten auswerten.',
+learn:[
+ {h:'Physische und thematische Karten',v:maps(),t:'<p><b>Physische Karte</b>: zeigt die Oberfläche der Erde – Gebirge, Täler, Flüsse, Seen. Die Höhe zeigen Farben: grün = tief, gelb und braun = höher, weiss = Gletscher und Gipfel, blau = Gewässer.</p><p><b>Thematische Karte</b>: zeigt ein bestimmtes <b>Thema</b>, z. B. Bevölkerung, Klima, Sprachen, Landwirtschaft oder Tourismus.</p><p class="tip">So wertest du jede Karte aus: 1. <b>Titel</b> lesen (Worum geht es?) 2. <b>Legende</b> lesen (Was bedeuten Farben und Zeichen?) 3. <b>Massstab</b> beachten.</p>'},
+ {h:'Der Massstab',v:'<table class="cmp"><tr><th>Massstab</th><th>1 cm auf der Karte =</th></tr><tr><td>1 : 25’000</td><td>250 m</td></tr><tr><td>1 : 50’000</td><td>500 m</td></tr><tr><td>1 : 100’000</td><td>1 km</td></tr><tr><td>1 : 1’000’000</td><td>10 km</td></tr></table>',t:'<p>Der Massstab sagt, wie stark die Wirklichkeit verkleinert ist. <b>1 : 50’000</b> heisst: 1 cm auf der Karte sind 50’000 cm in Wirklichkeit = <b>500 m</b>.</p><p class="tip">Trick: Beim Massstab 5 Nullen streichen → so viele Kilometer ist 1 cm. 1 : 100’000 → 1 km.</p><p><b>Grosser</b> Massstab (z. B. 1 : 10’000): kleines Gebiet, viele Details. <b>Kleiner</b> Massstab (z. B. 1 : 1’000’000): grosses Gebiet, wenig Details.</p>'},
+ {h:'Höhenlinien',v:contour(),t:'<p><b>Höhenlinien</b> verbinden alle Punkte, die gleich hoch über dem Meer liegen. Von einer Linie zur nächsten ist der Höhenunterschied immer gleich (z. B. 100 m).</p><ul><li>Linien <b>eng beieinander</b> → Gelände <b>steil</b></li><li>Linien <b>weit auseinander</b> → Gelände <b>flach</b></li><li>Geschlossene Ringe → Hügel oder Berg, innen am höchsten</li></ul>'}],
+q:[
+ {t:'mc',q:'Eine Karte zeigt, welche Sprachen in den Regionen der Schweiz gesprochen werden. Was für eine Karte ist das?',o:['Eine thematische Karte','Eine physische Karte','Eine Höhenkarte','Ein Gradnetz'],e:'Die Karte zeigt ein bestimmtes Thema (Sprachen). Darum ist es eine thematische Karte.',l:0},
+ {t:'mc',q:'Was zeigt dir eine physische Karte?',o:['Gebirge, Täler, Flüsse und Höhen','Wo wie viele Menschen leben','Welche Sprachen gesprochen werden','Wo es Hotels gibt'],e:'Physische Karten zeigen die natürliche Oberfläche: Relief, Gewässer und Höhen.',l:0},
+ {t:'mc',q:'Wo findest du heraus, was die Farben und Zeichen einer Karte bedeuten?',o:['In der Legende','Im Massstab','Im Gradnetz','Im Titel'],e:'Die Legende ist der Schlüssel zur Karte: Sie erklärt alle Farben und Zeichen.',l:0},
+ {t:'mc',q:'Massstab 1 : 100’000. Wie viel ist 1 cm auf der Karte in Wirklichkeit?',o:['1 km','100 m','10 km','100 km'],e:'100’000 cm = 1’000 m = 1 km. Trick: 5 Nullen streichen → 1 km.',l:1},
+ {t:'mc',q:'Massstab 1 : 25’000. Auf der Karte misst du 4 cm. Wie lang ist die Strecke in Wirklichkeit?',o:['1 km','4 km','250 m','25 km'],e:'1 cm = 25’000 cm = 250 m. 4 × 250 m = 1’000 m = 1 km.',l:1},
+ {t:'mc',q:'Welche Karte zeigt am meisten Einzelheiten (z. B. einzelne Häuser)?',o:['1 : 10’000','1 : 100’000','1 : 1’000’000','1 : 25’000’000'],e:'Je kleiner die Zahl hinter dem Doppelpunkt, desto weniger ist verkleinert – und desto mehr Details sieht man.',l:1},
+ {t:'mc',q:'Auf einer Karte liegen die Höhenlinien sehr eng beieinander. Wie ist das Gelände dort?',o:['Steil','Flach','Dort liegt ein See','Ganz eben'],e:'Eng beieinander heisst: Auf kurzer Strecke geht es viele Meter hoch → steil.',l:2},
+ {t:'match',q:'Ordne die Begriffe richtig zu.',p:[['Höhenlinie','verbindet Punkte gleicher Höhe'],['Massstab','sagt, wie stark verkleinert wurde'],['Physische Karte','zeigt Relief, Gewässer und Höhen'],['Thematische Karte','zeigt ein bestimmtes Thema'],['Legende','erklärt Farben und Zeichen']],e:'Diese fünf Begriffe brauchst du bei jeder Kartenarbeit.',l:0}]},
+{id:'atlas',title:'Mit dem Atlas arbeiten',goal:'Du kannst Orte im Atlas finden und Register, Sachregister, Karten und Legenden benutzen.',
+learn:[
+ {h:'Die Teile des Atlas',v:'',t:'<ul><li><b>Inhaltsverzeichnis</b> (vorne): Karten nach Regionen und Themen geordnet.</li><li><b>Register</b> oder Namensregister (hinten): alle Orts-, Fluss-, Berg- und Ländernamen <b>alphabetisch</b>, mit Seitenzahl und Planquadrat.</li><li><b>Sachregister</b>: Themen und Begriffe (z. B. «Vulkane», «Klima», «Erdöl») mit den Seiten, auf denen es passende Karten gibt.</li><li><b>Legende</b>: steht bei jeder Karte und erklärt ihre Farben und Zeichen.</li></ul><p class="tip">Ortsname gesucht → <b>Register</b>. Thema gesucht → <b>Sachregister</b>.</p>'},
+ {h:'Einen Ort finden: das Planquadrat',v:'<div class="abox">'+atlas('D2')+'</div>',t:'<p>Im Register steht zum Beispiel: <b>Sonnenberg 12 D2</b>.</p><ol><li><b>12</b> = Seitenzahl → Seite 12 aufschlagen.</li><li><b>D</b> = Buchstabe am oberen oder unteren Kartenrand → Spalte D.</li><li><b>2</b> = Zahl am linken oder rechten Rand → Zeile 2.</li><li>Wo sich Spalte und Zeile kreuzen, liegt das <b>Planquadrat</b>. Dort suchst du den Ort.</li></ol><p class="tip">Viele Register geben zusätzlich die Koordinaten im Gradnetz an.</p>'}],
+q:[
+ {t:'mc',q:'Du suchst im Atlas die Stadt Lima. Wo schaust du zuerst nach?',o:['Im Register (Namensregister)','Im Sachregister','In der Legende','Beim Massstab'],e:'Ortsnamen findest du alphabetisch im Register hinten im Atlas.',l:0},
+ {t:'mc',q:'Du brauchst Karten zum Thema «Vulkane und Erdbeben». Wo suchst du?',o:['Im Sachregister','Im Namensregister','In der Legende','Im Gradnetz'],e:'Themen und Begriffe stehen im Sachregister.',l:0},
+ {t:'mc',q:'Im Register steht: «Lima 132 C4». Was bedeutet die Zahl 132?',o:['Die Seitenzahl','Die Einwohnerzahl','Die Höhe in Metern','Den Breitengrad'],e:'Die erste Zahl ist die Seite im Atlas. Danach folgt das Planquadrat.',l:1},
+ {t:'mc',q:'Im Register steht: «Lima 132 C4». Was bedeutet «C4»?',o:['Das Planquadrat: Spalte C, Zeile 4','Die 4. Karte auf Seite C','4 Grad Celsius','Kartenblatt Nummer 4'],e:'Buchstabe = Spalte (am oberen/unteren Rand), Zahl = Zeile (am linken/rechten Rand).',l:1},
+ {t:'cell',q:'Tippe auf das Planquadrat B4.',c:'B4',e:'Spalte B (zweiter Buchstabe), Zeile 4 (unterste Zeile). Wo sie sich kreuzen, ist B4.',l:1},
+ {t:'cell',q:'Im Register steht «Seedorf 12 B3». Tippe auf das richtige Planquadrat.',c:'B3',e:'B = Spalte B, 3 = Zeile 3. Dort liegt Seedorf.',l:1},
+ {t:'cell',q:'Tippe auf das Planquadrat E1.',c:'E1',e:'Spalte E ganz rechts, Zeile 1 ganz oben.',l:1},
+ {t:'mc',q:'Wie sind die Namen im Register geordnet?',o:['Alphabetisch','Nach Kontinenten','Nach Grösse','Nach Seitenzahl'],e:'Das Register ist alphabetisch geordnet – wie ein Wörterbuch.',l:0}]},
+{id:'zeit',title:'Zeitzonen',goal:'Du kannst die Zeitzonen erklären und verschiedenen Orten die richtige Zeit zuordnen.',
+learn:[
+ {h:'Warum gibt es Zeitzonen?',v:zonesBar(),t:'<p>Die Erde dreht sich in <b>24 Stunden</b> einmal um sich selbst, also um 360°. In einer Stunde dreht sie sich um <b>360° : 24 = 15°</b>.</p><p>Darum ist die Erde in <b>24 Zeitzonen</b> von je etwa 15° eingeteilt. Innerhalb einer Zeitzone gilt dieselbe Uhrzeit. Die Grenzen folgen oft Ländergrenzen, damit ein Land nicht zerschnitten wird.</p>'},
+ {h:'Im Osten ist es später',v:tzBox,init:tzInit,t:'<ul><li>Im <b>Osten</b> geht die Sonne früher auf → dort ist es <b>später</b>. Pro Zone nach Osten: <b>+1 Stunde</b>.</li><li>Im <b>Westen</b> ist es <b>früher</b>. Pro Zone nach Westen: <b>−1 Stunde</b>.</li><li>Die Schweiz hat die <b>MEZ</b> (Mitteleuropäische Zeit). Im Sommer gilt die Sommerzeit (+1 h).</li><li>Bei etwa 180° liegt die <b>Datumsgrenze</b>: Dort wechselt das Datum.</li></ul><p class="tip">Probier es aus: Verschiebe den Regler und schau, wie spät es anderswo ist.</p>'}],
+q:[
+ {t:'mc',q:'Wie viele Längengrade breit ist eine Zeitzone ungefähr?',o:['15°','24°','30°','1°'],e:'360° : 24 Stunden = 15° pro Stunde.',l:0},
+ {t:'mc',q:'Warum gibt es 24 Zeitzonen?',o:['Weil sich die Erde in 24 Stunden einmal um sich selbst dreht','Weil es 24 Kontinente gibt','Weil die Erde in 24 Tagen um die Sonne kreist','Weil es genau 24 Meridiane gibt'],e:'Eine Drehung dauert 24 Stunden – darum 24 Zonen, eine pro Stunde.',l:0},
+ {t:'mc',q:'In Zürich ist es 12:00 Uhr (Winter). London liegt eine Zone weiter westlich. Wie spät ist es dort?',o:['11:00','13:00','12:00','06:00'],e:'Nach Westen ist es früher: 12 − 1 = 11 Uhr.',l:1},
+ {t:'mc',q:'New York liegt 6 Zeitzonen westlich von Zürich. In Zürich ist es 15:00. Wie spät ist es in New York?',o:['09:00','21:00','15:00','06:00'],e:'Nach Westen rechnest du minus: 15 − 6 = 9 Uhr.',l:1},
+ {t:'mc',q:'Tokio liegt 8 Zeitzonen östlich von Zürich. In Zürich ist es 10:00. Wie spät ist es in Tokio?',o:['18:00','02:00','08:00','10:00'],e:'Nach Osten rechnest du plus: 10 + 8 = 18 Uhr.',l:1},
+ {t:'mc',q:'Tokio liegt 8 Zeitzonen östlich von Zürich. In Zürich ist es 20:00. Wie spät ist es in Tokio?',o:['04:00 am nächsten Tag','12:00 am selben Tag','04:00 am selben Tag','28:00'],e:'20 + 8 = 28 Uhr. Das gibt es nicht: 28 − 24 = 4 Uhr – und zwar schon am nächsten Tag.',l:1},
+ {t:'mc',q:'Ein Ort liegt 45° östlich von Zürich. Wie gross ist der Zeitunterschied ungefähr?',o:['3 Stunden später','3 Stunden früher','45 Minuten später','4,5 Stunden später'],e:'45° : 15° = 3 Zonen. Osten → später, also +3 Stunden.',l:0},
+ {t:'mc',q:'Du fliegst von Zürich nach Osten, z. B. nach Dubai. Was machst du mit deiner Uhr?',o:['Ich stelle sie vor','Ich stelle sie zurück','Ich lasse sie so','Ich stelle das Datum zurück'],e:'Im Osten ist es später → Uhr vorstellen.',l:1}]},
+{id:'tagnacht',title:'Tag und Nacht',goal:'Du kannst die Entstehung von Tag und Nacht erläutern.',
+learn:[
+ {h:'Die Erde dreht sich',v:dayNight(),t:'<p>Die Erde dreht sich in rund <b>24 Stunden</b> einmal um ihre eigene Achse. Das nennt man <b>Erdrotation</b>. Sie dreht sich von <b>Westen nach Osten</b>.</p><p>Die Sonne kann immer nur die <b>Hälfte</b> der Erdkugel beleuchten. Auf dieser Seite ist <b>Tag</b>, auf der abgewandten Seite ist <b>Nacht</b>. Die Linie dazwischen heisst <b>Tag-Nacht-Grenze</b>.</p>'},
+ {h:'Sonnenaufgang und Sonnenuntergang',v:'',t:'<ul><li>Weil sich die Erde nach Osten dreht, dreht sich ein Ort am Morgen ins Sonnenlicht hinein. Für uns sieht es so aus, als ob die Sonne im <b>Osten aufgeht</b>.</li><li>Am Mittag steht die Sonne am höchsten, bei uns im <b>Süden</b>.</li><li>Am Abend dreht sich der Ort wieder aus dem Licht: Die Sonne geht im <b>Westen unter</b>.</li><li>Nicht die Sonne kreist um die Erde – das sieht nur so aus!</li></ul><p class="tip">Nicht verwechseln: Die Drehung um die eigene Achse (1 Tag) macht Tag und Nacht. Der Lauf um die Sonne (1 Jahr) hat mit den Jahreszeiten zu tun.</p>'}],
+q:[
+ {t:'mc',q:'Wie entstehen Tag und Nacht?',o:['Die Erde dreht sich um ihre eigene Achse','Die Erde kreist um die Sonne','Die Sonne kreist um die Erde','Der Mond verdeckt die Sonne'],e:'Durch die Erdrotation kommt jeder Ort abwechselnd auf die beleuchtete und die dunkle Seite.',l:0},
+ {t:'mc',q:'Wie lange dauert eine Erdrotation ungefähr?',o:['24 Stunden','365 Tage','12 Stunden','Einen Monat'],e:'Eine Drehung um die eigene Achse dauert rund 24 Stunden – einen Tag.',l:0},
+ {t:'mc',q:'In welche Richtung dreht sich die Erde?',o:['Von Westen nach Osten','Von Osten nach Westen','Von Norden nach Süden','Mal so, mal so'],e:'Die Erde dreht sich von West nach Ost. Darum geht die Sonne im Osten auf.',l:0},
+ {t:'mc',q:'In welcher Himmelsrichtung geht die Sonne auf?',o:['Im Osten','Im Westen','Im Norden','Im Süden'],e:'Durch die Drehung nach Osten erscheint die Sonne für uns im Osten am Horizont.',l:1},
+ {t:'mc',q:'Wie viel der Erdoberfläche ist gleichzeitig von der Sonne beleuchtet?',o:['Ungefähr die Hälfte','Ein Viertel','Die ganze Erde','Drei Viertel'],e:'Eine Kugel, die von einer Seite angestrahlt wird, ist immer zur Hälfte hell.',l:0},
+ {t:'mc',q:'In Zürich ist Mittag. Wie ist es auf der anderen Seite der Erde, z. B. in Neuseeland?',o:['Dort ist Nacht','Dort ist auch Mittag','Dort ist Morgen','Dort ist es immer dunkel'],e:'Die andere Seite der Erde ist von der Sonne abgewandt – dort ist Nacht.',l:0},
+ {t:'match',q:'Ordne richtig zu.',p:[['Erdrotation','Drehung der Erde um die eigene Achse'],['Tag','Seite der Erde, die zur Sonne zeigt'],['Nacht','Seite der Erde, die von der Sonne abgewandt ist'],['Zeitzone','Gebiet mit derselben Uhrzeit']],e:'Die Erdrotation bringt jeden Ort abwechselnd in Tag und Nacht. Darum braucht es Zeitzonen.',l:0}]},
+{id:'winkel',title:'Einfallswinkel und Beleuchtungszonen',goal:'Du kannst den Einfluss des Einfallswinkels der Sonnenstrahlen auf die Erwärmung erklären.',
+learn:[
+ {h:'Steil oder flach?',v:angle(),t:'<p>Sonnenstrahlen treffen nicht überall gleich auf die Erde. Der <b>Einfallswinkel</b> sagt, wie steil sie auftreffen.</p><ul><li><b>Steil</b> (z. B. 90°): Die Energie trifft auf eine <b>kleine Fläche</b> → der Boden wird <b>stark erwärmt</b>.</li><li><b>Flach</b>: Die gleiche Energie verteilt sich auf eine <b>grosse Fläche</b> → jede Stelle bekommt weniger → <b>schwache Erwärmung</b>.</li><li>Flache Strahlen haben ausserdem einen längeren Weg durch die Lufthülle und verlieren dabei Energie.</li></ul><p class="tip">Versuch: Leuchte mit der Taschenlampe senkrecht auf den Tisch – kleiner, heller Fleck. Halte sie schräg – grosser, schwacher Fleck.</p>'},
+ {h:'Die Beleuchtungszonen',v:zones(),t:'<p>Weil die Erde eine Kugel ist, treffen die Strahlen am Äquator steil und gegen die Pole immer flacher auf. So entstehen <b>Beleuchtungszonen</b>:</p><ul><li><b>Tropen</b>: zwischen dem nördlichen und dem südlichen <b>Wendekreis</b> (23,5°). Die Sonne steht mindestens einmal im Jahr mittags <b>senkrecht</b>. Immer warm.</li><li><b>Gemässigte Zonen</b>: zwischen Wendekreis und Polarkreis (23,5° bis 66,5°). Die Sonne steht nie senkrecht, es gibt deutliche <b>Jahreszeiten</b>. Hier liegt die <b>Schweiz</b>.</li><li><b>Polare Zonen</b>: jenseits der Polarkreise (66,5°). Die Sonne steht immer tief. Es gibt <b>Polartag</b> (Sonne geht nicht unter) und <b>Polarnacht</b> (Sonne geht nicht auf).</li></ul>'}],
+q:[
+ {t:'mc',q:'Wo wird der Boden stärker erwärmt?',o:['Wo die Sonnenstrahlen steil auftreffen','Wo die Sonnenstrahlen flach auftreffen','Überall gleich','Nur dort, wo es windstill ist'],e:'Steile Strahlen konzentrieren die Energie auf eine kleine Fläche.',l:0},
+ {t:'mc',q:'Warum erwärmen flache Sonnenstrahlen den Boden weniger?',o:['Die Energie verteilt sich auf eine grössere Fläche','Die Sonne ist dann weiter weg','Flache Strahlen sind kälter','Flache Strahlen sind langsamer'],e:'Gleiche Energiemenge, grössere Fläche → jede Stelle bekommt weniger ab.',l:0},
+ {t:'mc',q:'In welcher Beleuchtungszone liegt die Schweiz?',o:['In der gemässigten Zone','In den Tropen','In der polaren Zone','Am Äquator'],e:'Die Schweiz liegt bei etwa 46–48° N, also zwischen Wendekreis (23,5°) und Polarkreis (66,5°).',l:1},
+ {t:'mc',q:'Wo steht die Sonne mindestens einmal im Jahr senkrecht über einem Ort?',o:['In den Tropen','In den gemässigten Zonen','In den polaren Zonen','Nirgends auf der Erde'],e:'Nur zwischen den Wendekreisen (Tropen) steht die Sonne mittags einmal oder zweimal im Jahr senkrecht.',l:1},
+ {t:'mc',q:'Bei welcher Breite liegt der nördliche Polarkreis?',o:['66,5° N','23,5° N','90° N','45° N'],e:'Polarkreise: 66,5°. Wendekreise: 23,5°.',l:1},
+ {t:'mc',q:'Was gibt es nur in den polaren Zonen?',o:['Polartag und Polarnacht','Vier deutliche Jahreszeiten','Senkrechten Sonnenstand','Immer gleich lange Tage'],e:'Jenseits der Polarkreise geht die Sonne im Sommer tagelang nicht unter und im Winter tagelang nicht auf.',l:1},
+ {t:'match',q:'Ordne die Beleuchtungszonen zu.',p:[['Tropen','zwischen den Wendekreisen, Sonne einmal im Jahr senkrecht'],['Gemässigte Zone','zwischen Wende- und Polarkreis, deutliche Jahreszeiten'],['Polare Zone','jenseits der Polarkreise, Polartag und Polarnacht'],['Beleuchtungszone','Gebiet mit ähnlichem Einfallswinkel der Sonne']],e:'Vom Äquator zu den Polen: Tropen → gemässigte Zone → polare Zone.',l:1}]},
+{id:'zuerich',title:'Zürich im Sommer und Winter',goal:'Du kannst die Strahlungsmenge in Zürich im Winter und im Sommer vergleichen.',
+learn:[
+ {h:'Hohe Sonne, tiefe Sonne',v:zurich(),t:'<p>Die Erdachse ist um <b>23,5° geneigt</b>. Im Sommer ist die Nordhalbkugel zur Sonne hin geneigt, im Winter von ihr weg.</p><ul><li><b>Sommer (21. Juni)</b>: Mittags steht die Sonne in Zürich etwa <b>66°</b> hoch. Der Tag dauert rund <b>16 Stunden</b>.</li><li><b>Winter (21. Dezember)</b>: Mittags steht die Sonne nur etwa <b>19°</b> hoch. Der Tag dauert nur rund <b>8½ Stunden</b>.</li></ul>'},
+ {h:'Der Vergleich',v:cmp,t:'<p>Im Sommer bekommt Zürich <b>viel mehr Sonnenstrahlung</b> als im Winter, aus zwei Gründen:</p><ol><li><b>Steilerer Einfallswinkel</b> → die Energie verteilt sich auf eine kleinere Fläche.</li><li><b>Längere Tage</b> → die Sonne scheint viel länger.</li></ol><p>Darum ist es im Sommer warm und im Winter kalt.</p><p class="tip">Falsche Idee: «Im Sommer ist die Erde näher an der Sonne.» Das stimmt nicht! Anfang Januar ist die Erde sogar etwas näher an der Sonne als im Juli.</p>'}],
+q:[
+ {t:'mc',q:'Wann erhält Zürich mehr Sonnenstrahlung?',o:['Im Sommer','Im Winter','Immer gleich viel','Im Frühling und Herbst am meisten'],e:'Im Sommer steht die Sonne höher und scheint länger.',l:1},
+ {t:'mc',q:'Welche zwei Gründe sorgen im Sommer für mehr Strahlung in Zürich?',o:['Steilerer Einfallswinkel und längere Tage','Die Erde ist näher an der Sonne und es hat weniger Wolken','Die Sonne ist im Sommer heisser','Die Erde dreht sich im Sommer langsamer'],e:'Steilerer Winkel = Energie auf kleinerer Fläche; längerer Tag = länger Sonne.',l:1},
+ {t:'mc',q:'Wie hoch steht die Sonne Ende Dezember mittags in Zürich ungefähr?',o:['ca. 19°','ca. 66°','ca. 90°','ca. 47°'],e:'Im Winter steht die Sonne tief: nur etwa 19° über dem Horizont.',l:0},
+ {t:'mc',q:'Wie hoch steht die Sonne Ende Juni mittags in Zürich ungefähr?',o:['ca. 66°','ca. 19°','ca. 90°','ca. 23,5°'],e:'Im Sommer steht die Sonne hoch: etwa 66°. Senkrecht (90°) steht sie nur in den Tropen.',l:0},
+ {t:'mc',q:'Wie lange ist es in Zürich um den 21. Juni ungefähr hell?',o:['ca. 16 Stunden','ca. 8 Stunden','ca. 12 Stunden','24 Stunden'],e:'Längster Tag: rund 16 Stunden. Am kürzesten Tag im Dezember sind es nur rund 8½ Stunden.',l:0},
+ {t:'mc',q:'Warum ist es im Sommer wärmer als im Winter?',o:['Weil die Erdachse geneigt ist und die Sonne darum höher steht','Weil die Erde im Sommer näher an der Sonne ist','Weil die Sonne im Sommer stärker brennt','Weil sich die Erde im Sommer schneller dreht'],e:'Die geneigte Erdachse ist der Grund. Der Abstand zur Sonne spielt keine Rolle – im Januar ist die Erde sogar etwas näher.',l:1},
+ {t:'mc',q:'Im Winter verteilt sich dieselbe Menge Sonnenstrahlen in Zürich auf …',o:['eine grössere Fläche','eine kleinere Fläche','dieselbe Fläche','gar keine Fläche'],e:'Flache Strahlen verteilen sich auf eine grössere Fläche – jede Stelle wird weniger erwärmt.',l:1}]}
+];
+const G=[['Äquator','Breitenkreis 0°. Teilt die Erde in Nord- und Südhalbkugel; längster Breitenkreis.'],['Breitenkreise','Kreise parallel zum Äquator; gezählt bis 90° N und 90° S.'],['Gradnetz','Gedachtes Netz aus Breitenkreisen und Meridianen, mit dem man jeden Ort angeben kann.'],['Meridian','Halbkreis von Pol zu Pol (Längenhalbkreis); gezählt bis 180° O und 180° W.'],['Nullmeridian','Meridian 0° durch Greenwich bei London; teilt in West- und Osthalbkugel.'],['Höhenlinien','Verbinden Punkte gleicher Höhe. Eng = steil, weit = flach.'],['Massstab','Sagt, wie stark die Karte verkleinert ist. 1 : 50’000 → 1 cm = 500 m.'],['Physische Karte','Zeigt die Oberfläche: Gebirge, Täler, Gewässer, Höhen.'],['Thematische Karte','Zeigt ein bestimmtes Thema, z. B. Bevölkerung, Klima, Sprachen.'],['Erdrotation','Drehung der Erde um die eigene Achse in rund 24 h, von West nach Ost.'],['Zeitzone','Gebiet mit derselben Uhrzeit, etwa 15° breit; es gibt 24 Zonen.'],['Beleuchtungszone','Gebiet mit ähnlichem Einfallswinkel der Sonnenstrahlen.'],['Tropen','Zwischen den Wendekreisen (23,5° N/S); Sonne mindestens einmal im Jahr senkrecht.'],['Gemässigte Zone','Zwischen Wendekreis und Polarkreis; deutliche Jahreszeiten.'],['Polare Zone','Jenseits der Polarkreise (66,5°); Polartag und Polarnacht.']];
+const PRAISE=['Richtig!','Super, genau so!','Stimmt!','Sehr gut!','Perfekt!'];
+
+/* ---------- Ablauf ---------- */
+let R=null;
+const stars=n=>n?'★'.repeat(n)+'☆'.repeat(3-n):'';
+const topbar=t=>`<div class="top"><button class="back" id="home">‹ Übersicht</button><span>${t}</span></div>`;
+const show=h=>{app.innerHTML=h;window.scrollTo(0,0)};
+app.addEventListener('click',e=>{if(e.target.closest('#home')){R=null;home()}});
+
+function home(){
+  const done=M.filter(m=>P[m.id]).length;
+  show(`<section class="hero"><div>${globe()}</div><div><h1>Die Erde verstehen</h1><p>Gradnetz, Karten, Atlas, Zeitzonen, Tag und Nacht, Sonnenstrahlen. Zu jedem Lernziel gibt es zuerst Lernkarten, dann Fragen. Was noch nicht sitzt, wird nochmals erklärt und später wieder gefragt.</p><div class="meter"><i style="width:${done/M.length*100}%"></i></div><p class="small">${done} von ${M.length} Lernzielen geschafft</p></div></section>
+  <div class="mods">${M.map((m,i)=>`<button class="mod${P[m.id]?' done':''}" data-i="${i}"><span class="num">${i+1}</span><span><b>${m.title}</b><small>${m.goal}</small></span><span class="stars">${stars(P[m.id])}</span></button>`).join('')}</div>
+  <div class="row"><button class="btn" id="final">Schlusstest${P.final?' '+stars(P.final):''}</button><button class="btn ghost" id="gloss">Grundbegriffe</button></div>
+  <p id="rs"><button class="link" id="reset">Fortschritt zurücksetzen</button></p>`);
+  app.querySelectorAll('.mod').forEach(b=>b.onclick=()=>learn(+b.dataset.i,0));
+  $('#final').onclick=startFinal;
+  $('#gloss').onclick=gloss;
+  $('#reset').onclick=()=>{$('#rs').innerHTML='Wirklich alles löschen? <button class="link" id="ry">Ja, löschen</button> · <button class="link" id="rn">Nein</button>';$('#ry').onclick=()=>{P={};save();home()};$('#rn').onclick=home};
+}
+function gloss(){
+  show(topbar('Grundbegriffe')+`<article class="card"><h2>Die Grundbegriffe</h2><div class="gl">${G.map(g=>`<div><b>${g[0]}</b><span>${g[1]}</span></div>`).join('')}</div></article>`);
+}
+function learn(mi,k,re){
+  const m=M[mi],c=m.learn[k],L=m.learn.length;
+  const nav=re?`<button class="btn ghost" id="prev"${k?'':' disabled'}>‹ Karte</button><button class="btn ghost" id="next"${k<L-1?'':' disabled'}>Karte ›</button><span class="sp"></span><button class="btn" id="go">Weiter üben</button>`
+    :`${k?'<button class="btn ghost" id="prev">‹ Zurück</button>':'<span></span>'}<button class="btn" id="next">${k<L-1?'Weiter ›':'Jetzt üben'}</button>`;
+  show(topbar(m.title)+`<article class="card">${re?`<div class="merke"><b>Nochmals erklärt.</b> ${re}</div>`:''}<p class="kick">Lernkarte ${k+1} von ${L}</p><h2>${c.h}</h2>${c.v?`<div class="fig2">${c.v}</div>`:''}<div class="txt">${c.t}</div></article><div class="nav">${nav}</div>`);
+  if(c.init)c.init();
+  const pv=$('#prev'),nx=$('#next');
+  if(pv)pv.onclick=()=>learn(mi,k-1,re);
+  if(re){nx.onclick=()=>learn(mi,k+1,re);$('#go').onclick=ask}
+  else nx.onclick=()=>k<L-1?learn(mi,k+1):startQuiz(mi);
+}
+function startQuiz(mi){R={mode:'mod',mi,queue:shuf(M[mi].q.map((_,qi)=>({mi,qi,tries:0}))),ok:0,first:0};R.total=R.queue.length;ask()}
+function startFinal(){const q=[];M.forEach((m,mi)=>shuf(m.q.map((_,qi)=>qi)).slice(0,2).forEach(qi=>q.push({mi,qi,tries:0})));R={mode:'final',queue:shuf(q),total:q.length,ok:0,first:0};ask()}
+function ask(){
+  if(!R)return home();
+  if(!R.queue.length)return finish();
+  const it=R.queue[0],m=M[it.mi],q=m.q[it.qi];
+  show(topbar(R.mode==='final'?'Schlusstest':m.title)+`<div class="prog"><div class="meter"><i style="width:${R.ok/R.total*100}%"></i></div><span>${R.ok} / ${R.total} sitzen</span></div>
+  <article class="card">${it.tries?'<p class="again">Diese Frage kommt nochmals – du schaffst das!</p>':''}${R.mode==='final'?`<p class="kick">${m.title}</p>`:''}<h2 class="qq">${q.q}</h2>${q.v?`<div class="fig2">${q.v}</div>`:''}<div id="ans"></div></article><div id="fb"></div>`);
+  ({mc,match,grid:gridQ,cell:cellQ})[q.t](q);
+}
+function result(ok,sol){
+  const it=R.queue.shift(),q=M[it.mi].q[it.qi];
+  if(ok){R.ok++;if(!it.tries)R.first++}
+  else{it.tries++;R.queue.splice(Math.min(2,R.queue.length),0,it)}
+  const fb=$('#fb');
+  fb.innerHTML=`<div class="fb ${ok?'good':'bad'}"><h3>${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Noch nicht ganz.'}</h3>${!ok&&sol?`<p><b>Richtig ist:</b> ${sol}</p>`:''}<p>${q.e}</p><button class="btn" id="go">${ok?'Weiter ›':'Nochmals erklären lassen'}</button></div>`;
+  $('#go').onclick=ok?ask:()=>learn(it.mi,q.l,q.e);
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function mc(q){
+  const a=$('#ans');let lock=false;
+  a.innerHTML=`<div class="opts">${shuf(q.o.map((t,i)=>({t,i}))).map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join('')}</div>`;
+  a.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const ok=b.dataset.i==='0';b.classList.add(ok?'right':'wrong');if(!ok)a.querySelector('[data-i="0"]').classList.add('right');result(ok,ok?'':q.o[0])});
+}
+function match(q){
+  const a=$('#ans'),n=q.p.length,order=shuf([...Array(n).keys()]),pr={};let sel=null,lock=false;
+  a.innerHTML=`<p class="hint">Tippe links auf einen Begriff, dann rechts auf die passende Erklärung.</p><div class="match"><div class="col">${q.p.map((p,i)=>`<button class="mi" data-l="${i}">${p[0]}</button>`).join('')}</div><div class="col">${order.map(i=>`<button class="mi" data-r="${i}">${q.p[i][1]}</button>`).join('')}</div></div><button class="btn" id="chk" disabled>Prüfen</button>`;
+  const chk=$('#chk');
+  const paint=()=>{a.querySelectorAll('[data-l]').forEach(b=>{const i=+b.dataset.l;b.className='mi'+(sel===i?' sel':'')+(pr[i]!=null?' c'+i:'')});a.querySelectorAll('[data-r]').forEach(b=>{const r=+b.dataset.r,l=Object.keys(pr).find(k=>pr[k]===r);b.className='mi'+(l!=null?' c'+l:'')});chk.disabled=Object.keys(pr).length<n};
+  a.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(lock)return;const i=+b.dataset.l;sel=sel===i?null:i;paint()});
+  a.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(lock||sel==null)return;const r=+b.dataset.r;for(const k in pr)if(pr[k]===r)delete pr[k];pr[sel]=r;sel=null;paint()});
+  chk.onclick=()=>{lock=true;chk.disabled=true;let ok=true;a.querySelectorAll('[data-l]').forEach(b=>{const i=+b.dataset.l,g=pr[i]===i;if(!g)ok=false;b.classList.add(g?'right':'wrong')});result(ok,'<br>'+q.p.map(p=>`<b>${p[0]}</b> → ${p[1]}`).join('<br>'))};
+}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function gridQ(q){
+  const a=$('#ans');let sel=null,lock=false;
+  a.innerHTML=`<div class="gbox">${grid(null,'gs')}</div><p class="hint">Tippe auf einen Kreuzungspunkt. Jede Linie steht für 30°.</p><p class="pick" id="pk">Noch nichts gewählt</p><button class="btn" id="chk" disabled>Prüfen</button>`;
+  const svg=$('#gs'),mk=$('#gsm'),pk=$('#pk'),chk=$('#chk');
+  const dot=(la,lo,c)=>`<circle cx="${220+lo}" cy="${102-la}" r="8" fill="${c}" stroke="#fff" stroke-width="2.5"/>`;
+  svg.addEventListener('click',e=>{if(lock)return;const t=svgPt(svg,e);let lo=Math.round((t.x-220)/30)*30,la=Math.round((102-t.y)/30)*30;lo=Math.max(-180,Math.min(180,lo));la=Math.max(-90,Math.min(90,la));sel=[la,lo];mk.innerHTML=dot(la,lo,'var(--sun)');pk.textContent='Gewählt: '+fmt(sel);chk.disabled=false});
+  chk.onclick=()=>{lock=true;chk.disabled=true;const ok=sel[0]===q.lat&&sel[1]===q.lon;mk.innerHTML=dot(sel[0],sel[1],ok?'var(--ok)':'var(--bad)')+(ok?'':dot(q.lat,q.lon,'var(--ok)'));result(ok,ok?'':fmt([q.lat,q.lon])+' (grüner Punkt)')};
+}
+function cellQ(q){
+  const a=$('#ans');let sel=null,lock=false;
+  a.innerHTML=`<div class="abox">${atlas(null,'cs')}</div><p class="pick" id="pk">Noch nichts gewählt</p><button class="btn" id="chk" disabled>Prüfen</button>`;
+  const svg=$('#cs'),mk=$('#csm'),pk=$('#pk'),chk=$('#chk');
+  svg.addEventListener('click',e=>{if(lock)return;const t=svgPt(svg,e),c=Math.floor((t.x-30)/56),r=Math.floor((t.y-30)/52);if(c<0||c>4||r<0||r>3)return;sel=[c,r];mk.innerHTML=cellRect(c,r,'var(--sun)');pk.textContent='Gewählt: '+'ABCDE'[c]+(r+1);chk.disabled=false});
+  chk.onclick=()=>{lock=true;chk.disabled=true;const tc='ABCDE'.indexOf(q.c[0]),tr=+q.c[1]-1,ok=sel[0]===tc&&sel[1]===tr;mk.innerHTML=cellRect(sel[0],sel[1],ok?'var(--ok)':'var(--bad)')+(ok?'':cellRect(tc,tr,'var(--ok)'));result(ok,ok?'':q.c+' (grünes Feld)')};
+}
+function finish(){
+  const pct=R.first/R.total,st=pct>=.9?3:pct>=.7?2:1,key=R.mode==='final'?'final':M[R.mi].id;
+  P[key]=Math.max(P[key]||0,st);save();
+  const next=R.mode==='mod'&&R.mi<M.length-1?R.mi+1:null,mode=R.mode,mi=R.mi;
+  show(topbar(mode==='final'?'Schlusstest':M[mi].title)+`<article class="card" style="text-align:center"><h2>${mode==='final'?'Schlusstest geschafft!':'Lernziel geschafft!'}</h2><p class="big">${stars(st)}</p><p>Alle ${R.total} Fragen sitzen jetzt.<br>Beim ersten Versuch richtig: <b>${R.first} von ${R.total}</b>.</p><p class="small">${st<3?'Für 3 Sterne: nochmals üben, bis fast alles beim ersten Mal klappt.':'Ausgezeichnet – das kannst du!'}</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn ghost" id="again">Nochmals üben</button>${next!=null?'<button class="btn" id="nx">Nächstes Lernziel ›</button>':'<button class="btn" id="hm">Zur Übersicht</button>'}</div></article>`);
+  R=null;
+  $('#again').onclick=()=>mode==='final'?startFinal():startQuiz(mi);
+  if(next!=null)$('#nx').onclick=()=>learn(next,0);else $('#hm').onclick=home;
+}
+home();
+}
+</script>
+</body>
+</html>
